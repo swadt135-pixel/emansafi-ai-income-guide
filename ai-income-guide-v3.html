@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل الربح بالذكاء الاصطناعي</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070f;--surface:#0f0f1a;--card:#141422;--card2:#1a1a2e;
+  --border:#252540;--accent:#7c6fff;--accent2:#ff5f7e;
+  --accent3:#3de89b;--accent4:#ffc542;--accent5:#38d9f5;
+  --text:#eaeaf5;--muted:#6b6b8f;--muted2:#9090b5;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 70% 50% at 15% 10%,rgba(124,111,255,0.07) 0%,transparent 60%),radial-gradient(ellipse 50% 70% at 85% 90%,rgba(255,95,126,0.05) 0%,transparent 60%);pointer-events:none;z-index:0;}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px;position:relative;z-index:1;}
+
+/* HERO */
+.hero{text-align:center;padding:50px 20px 36px;}
+.hero-pill{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,rgba(124,111,255,0.2),rgba(255,95,126,0.15));border:1px solid rgba(124,111,255,0.35);padding:7px 20px;border-radius:50px;font-size:13px;font-weight:700;color:var(--accent);margin-bottom:22px;letter-spacing:1px;animation:glowPill 3s ease-in-out infinite;}
+@keyframes glowPill{0%,100%{box-shadow:0 0 20px rgba(124,111,255,0.2);}50%{box-shadow:0 0 40px rgba(124,111,255,0.5);}}
+.hero h1{font-family:'Cairo',sans-serif;font-size:clamp(26px,5.5vw,48px);font-weight:900;line-height:1.2;background:linear-gradient(135deg,#fff 0%,var(--accent) 55%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:14px;}
+.hero-sub{color:var(--muted2);font-size:15px;max-width:520px;margin:0 auto 28px;line-height:1.8;}
+
+/* PROGRESS */
+.pb-outer{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px 22px;margin-bottom:28px;display:flex;align-items:center;gap:16px;}
+.pb-info{flex:1;}
+.pb-label{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;margin-bottom:7px;}
+.pb-track{background:var(--border);border-radius:50px;height:7px;overflow:hidden;}
+.pb-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .5s ease;width:0%;}
+.pb-num{font-size:22px;font-weight:900;color:var(--accent);white-space:nowrap;}
+
+/* STEPS */
+.step{display:none;animation:fadeUp .4s ease;}
+.step.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* STEP HEADER */
+.sh{text-align:center;margin-bottom:28px;}
+.sh-icon{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;margin-bottom:14px;box-shadow:0 8px 30px rgba(124,111,255,0.35);}
+.sh h2{font-family:'Cairo',sans-serif;font-size:clamp(18px,4vw,28px);font-weight:900;margin-bottom:6px;}
+.sh p{color:var(--muted2);font-size:14px;line-height:1.7;max-width:480px;margin:0 auto;}
+
+/* EXPLAIN BOX */
+.explain-box{background:linear-gradient(135deg,rgba(124,111,255,0.1),rgba(61,232,155,0.07));border:1px solid rgba(124,111,255,0.25);border-radius:18px;padding:20px 22px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start;}
+.explain-icon{font-size:28px;flex-shrink:0;}
+.explain-title{font-size:14px;font-weight:800;margin-bottom:6px;color:var(--accent);}
+.explain-text{font-size:13px;color:var(--muted2);line-height:1.8;}
+
+/* SECTION CARD */
+.sc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;}
+.sc-title{font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.sc-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* QUIZ */
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:6px;}
+.qcard{background:var(--card2);border:2px solid var(--border);border-radius:14px;padding:18px 14px;cursor:pointer;text-align:center;transition:all .2s;position:relative;}
+.qcard:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 10px 30px rgba(124,111,255,0.18);}
+.qcard.sel{border-color:var(--accent);background:rgba(124,111,255,0.1);box-shadow:0 0 0 1px var(--accent),0 10px 30px rgba(124,111,255,0.22);}
+.qcard.sel::after{content:'✓';position:absolute;top:8px;left:10px;width:20px;height:20px;background:var(--accent);border-radius:50%;font-size:11px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;}
+.qi{font-size:30px;margin-bottom:9px;display:block;}
+.ql{font-size:13px;font-weight:600;color:var(--text);line-height:1.4;}
+.qs{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4;}
+
+/* BUTTONS */
+.btn-main{display:flex;align-items:center;justify-content:center;gap:9px;background:linear-gradient(135deg,var(--accent),#9b5de5);color:#fff;border:none;padding:15px 30px;border-radius:14px;font-family:'Tajawal',sans-serif;font-size:16px;font-weight:800;cursor:pointer;transition:all .25s;width:100%;margin-top:18px;}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(124,111,255,0.45);}
+.btn-back{display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);color:var(--muted2);padding:10px 18px;border-radius:12px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;margin-bottom:18px;}
+.btn-back:hover{border-color:var(--accent);color:var(--text);}
+
+/* FIELDS */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;}
+.fcard{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;cursor:pointer;transition:all .3s;position:relative;overflow:hidden;}
+.fcard:hover{transform:translateY(-4px);}
+.fc-gfx{position:absolute;top:-40px;left:-40px;width:160px;height:160px;border-radius:50%;opacity:.07;filter:blur(30px);pointer-events:none;}
+.fc-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:13px;}
+.fc-name{font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;margin-bottom:5px;}
+.fc-desc{font-size:12px;color:var(--muted2);line-height:1.6;margin-bottom:12px;}
+.fc-income{display:inline-flex;align-items:center;gap:6px;background:rgba(61,232,155,0.1);color:var(--accent3);border:1px solid rgba(61,232,155,0.2);padding:4px 12px;border-radius:50px;font-size:11px;font-weight:800;}
+.fc-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+.fc-tag{background:var(--border);color:var(--muted);padding:3px 9px;border-radius:50px;font-size:10px;font-weight:700;}
+.rec-badge{position:absolute;top:12px;left:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:50px;}
+.summary-box{background:linear-gradient(135deg,rgba(124,111,255,0.1),rgba(255,95,126,0.07));border:1px solid rgba(124,111,255,0.22);border-radius:20px;padding:22px;margin-bottom:22px;text-align:center;}
+.summary-box h3{font-family:'Cairo',sans-serif;font-size:18px;font-weight:900;margin-bottom:6px;}
+.summary-box p{color:var(--muted2);font-size:13px;line-height:1.7;}
+
+/* DETAIL */
+.detail-hero{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:28px;margin-bottom:18px;position:relative;overflow:hidden;}
+.dh-bg{position:absolute;top:-60px;left:-60px;width:240px;height:240px;border-radius:50%;opacity:.06;filter:blur(50px);}
+.dh-top{display:flex;align-items:flex-start;gap:18px;margin-bottom:20px;flex-wrap:wrap;}
+.dh-icon{width:62px;height:62px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;flex-shrink:0;}
+.dh-meta{flex:1;}
+.dh-title{font-family:'Cairo',sans-serif;font-size:clamp(18px,4vw,26px);font-weight:900;margin-bottom:6px;}
+.dh-sub{color:var(--muted2);font-size:13px;line-height:1.7;}
+.stats-row{display:flex;gap:12px;flex-wrap:wrap;}
+.stat-box{flex:1;min-width:90px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px;text-align:center;}
+.sv{font-size:13px;font-weight:900;margin-bottom:3px;}
+.sl{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.5px;}
+
+/* ===== FIELD INTRO VIDEO ===== */
+.field-intro-vid{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:18px;}
+.fiv-header{padding:16px 20px 0;display:flex;align-items:center;gap:10px;}
+.fiv-badge{background:linear-gradient(135deg,#ff0000,#cc0000);color:#fff;font-size:11px;font-weight:900;padding:4px 12px;border-radius:50px;display:flex;align-items:center;gap:5px;}
+.fiv-title{font-size:14px;font-weight:800;margin-top:6px;padding:0 20px;}
+.fiv-desc{font-size:12px;color:var(--muted2);padding:4px 20px 16px;line-height:1.6;}
+/* YouTube card — opens in new tab */
+.yt-card{display:flex;align-items:center;gap:14px;background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;text-decoration:none;color:inherit;transition:all .25s;margin-bottom:10px;}
+.yt-card:hover{border-color:#ff4444;background:rgba(255,68,68,0.06);transform:translateX(-3px);}
+.yt-thumb{position:relative;width:100px;height:60px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#111;}
+.yt-thumb img{width:100%;height:100%;object-fit:cover;}
+.yt-play-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.35);}
+.yt-play-btn{width:32px;height:32px;background:rgba(255,0,0,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;}
+.yt-info{flex:1;}
+.yt-vtitle{font-size:13px;font-weight:700;line-height:1.4;margin-bottom:4px;}
+.yt-meta{font-size:11px;color:var(--muted2);display:flex;align-items:center;gap:6px;}
+.yt-meta::before{content:'▶';color:#ff4444;font-size:9px;}
+.yt-open{font-size:10px;color:var(--accent);font-weight:700;white-space:nowrap;margin-right:4px;}
+.vid-section-sc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:22px;margin-bottom:16px;}
+
+/* TOOL ITEM */
+.tool-item{display:flex;align-items:flex-start;gap:14px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:14px 16px;transition:all .2s;margin-bottom:10px;}
+.tool-item:hover{border-color:var(--accent);background:rgba(124,111,255,0.04);}
+.tool-emoji{font-size:22px;width:36px;text-align:center;flex-shrink:0;margin-top:2px;}
+.tool-body{flex:1;}
+.tool-name{font-size:14px;font-weight:800;margin-bottom:3px;}
+.tool-what{font-size:12px;color:var(--accent4);font-weight:700;margin-bottom:4px;}
+.tool-explain{font-size:12px;color:var(--muted2);line-height:1.6;}
+.tool-vids{margin-top:12px;}
+.tool-vids-label{font-size:11px;font-weight:900;color:#ff4444;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+.tool-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.tbadge{font-size:10px;padding:3px 10px;border-radius:50px;font-weight:800;white-space:nowrap;}
+.bf{background:rgba(61,232,155,0.12);color:var(--accent3);}
+.bp{background:rgba(255,197,66,0.12);color:var(--accent4);}
+.bfp{background:rgba(56,217,245,0.12);color:var(--accent5);}
+.tool-link{font-size:10px;color:var(--accent);text-decoration:none;font-weight:700;}
+.tool-link:hover{text-decoration:underline;}
+
+/* STEPS */
+.steps-simple{display:grid;gap:0;}
+.step-row{display:flex;gap:16px;position:relative;}
+.step-left{display:flex;flex-direction:column;align-items:center;}
+.step-ball{width:38px;height:38px;border-radius:50%;flex-shrink:0;z-index:1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;}
+.step-conn{width:2px;flex:1;min-height:20px;margin:4px 0;opacity:.3;}
+.step-content{flex:1;padding-bottom:22px;padding-top:6px;}
+.step-tag{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.step-q{font-size:14px;font-weight:800;margin-bottom:4px;}
+.step-a{font-size:13px;color:var(--muted2);line-height:1.7;}
+.step-example{background:rgba(124,111,255,0.07);border:1px solid rgba(124,111,255,0.18);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:12px;color:var(--muted2);line-height:1.6;}
+.step-example strong{color:var(--accent);font-weight:800;}
+
+/* ROADMAP */
+.rm-list{display:grid;gap:0;}
+.rm-row{display:flex;gap:14px;}
+.rm-left{display:flex;flex-direction:column;align-items:center;}
+.rm-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;flex-shrink:0;z-index:1;}
+.rm-line{width:2px;flex:1;min-height:16px;margin:4px 0;opacity:.25;}
+.rm-body{flex:1;padding-bottom:20px;padding-top:5px;}
+.rm-phase{font-size:10px;font-weight:800;letter-spacing:1px;color:var(--muted);margin-bottom:4px;}
+.rm-title{font-size:14px;font-weight:800;margin-bottom:4px;}
+.rm-desc{font-size:13px;color:var(--muted2);line-height:1.6;}
+
+/* INCOME */
+.income-section{background:linear-gradient(135deg,rgba(61,232,155,0.07),rgba(56,217,245,0.05));border:1px solid rgba(61,232,155,0.18);border-radius:18px;padding:20px;margin-bottom:16px;}
+.income-title{font-size:14px;font-weight:800;color:var(--accent3);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.income-ways{display:grid;gap:10px;}
+.iway{display:flex;gap:12px;align-items:flex-start;background:rgba(0,0,0,0.2);border-radius:12px;padding:14px;}
+.iway-icon{font-size:20px;flex-shrink:0;}
+.iway-title{font-size:13px;font-weight:800;margin-bottom:3px;}
+.iway-desc{font-size:12px;color:var(--muted2);line-height:1.6;}
+.iway-earn{font-size:12px;color:var(--accent3);font-weight:800;margin-top:5px;}
+
+/* TIP */
+.tipbox{border-radius:14px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;}
+.tipbox-icon{font-size:22px;flex-shrink:0;}
+.tipbox-label{font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:4px;}
+.tipbox-text{font-size:13px;line-height:1.7;}
+.tg{background:rgba(61,232,155,0.08);border:1px solid rgba(61,232,155,0.2);}
+.ty{background:rgba(255,197,66,0.08);border:1px solid rgba(255,197,66,0.2);}
+.tb{background:rgba(56,217,245,0.08);border:1px solid rgba(56,217,245,0.2);}
+
+/* PLATFORMS */
+.plats{display:flex;flex-wrap:wrap;gap:8px;}
+.plat{background:var(--card2);border:1px solid var(--border);color:var(--muted2);padding:6px 14px;border-radius:50px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;}
+
+/* NAV DOTS */
+.ndots{display:flex;justify-content:center;gap:7px;margin-top:18px;padding-bottom:40px;}
+.ndot{width:7px;height:7px;border-radius:50%;background:var(--border);transition:all .3s;}
+.ndot.on{background:var(--accent);width:22px;border-radius:4px;}
+
+@media(max-width:580px){
+  .stats-row{flex-direction:column;}
+  .qgrid{grid-template-columns:repeat(2,1fr);}
+  .fgrid{grid-template-columns:1fr;}
+  .dh-top{flex-direction:column;}
+  .yt-thumb{width:80px;height:50px;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="hero-pill">🚀 الدليل التفاعلي — النسخة النهائية</div>
+  <h1>الربح من الذكاء الاصطناعي<br>خطوة بخطوة</h1>
+  <p class="hero-sub">دليل مبسّط لكل مبتدئ — فيديوهات عربية تفتح مباشرة في يوتيوب لكل مجال وأداة</p>
+</div>
+
+<div class="pb-outer">
+  <div class="pb-info">
+    <div class="pb-label">تقدمك في الدليل</div>
+    <div class="pb-track"><div class="pb-fill" id="pbf"></div></div>
+  </div>
+  <div class="pb-num" id="pbn">0%</div>
+</div>
+
+<!-- STEP 1 -->
+<div class="step active" id="s1">
+  <div class="sh">
+    <div class="sh-icon">1</div>
+    <h2>اكتشف المجال المناسب لك</h2>
+    <p>أجب على 3 أسئلة وسنوجّهك للمجال الأنسب لوضعك الحقيقي</p>
+  </div>
+
+  <div class="explain-box">
+    <div class="explain-icon">🎯</div>
+    <div>
+      <div class="explain-title">لماذا هذه الأسئلة مهمة؟</div>
+      <div class="explain-text">أكبر سبب للفشل في العمل أونلاين هو البدء بالمجال الخطأ. هذه الأسئلة تساعدنا نفهم وقتك وإمكانياتك وهدفك — حتى نرشّح لك المجال الذي يناسبك فعلاً وليس أي مجال مشهور على يوتيوب.</div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-title"><span class="sc-dot" style="background:var(--accent)"></span>⏱️ كم ساعة يومياً تستطيع تخصيصها؟</div>
+    <div class="qgrid" id="q1">
+      <div class="qcard" onclick="sel(this,'q1')"><span class="qi">☕</span><div class="ql">أقل من ساعة</div><div class="qs">وقت قهوة الصباح فقط</div></div>
+      <div class="qcard" onclick="sel(this,'q1')"><span class="qi">🕑</span><div class="ql">1 إلى 3 ساعات</div><div class="qs">بعد الدوام أو المدرسة</div></div>
+      <div class="qcard" onclick="sel(this,'q1')"><span class="qi">🕔</span><div class="ql">3 إلى 6 ساعات</div><div class="qs">أعمل على مشروع جانبي</div></div>
+      <div class="qcard" onclick="sel(this,'q1')"><span class="qi">💻</span><div class="ql">دوام كامل</div><div class="qs">أريد أن يكون عملي الأساسي</div></div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-title"><span class="sc-dot" style="background:var(--accent2)"></span>🎯 ما هدفك الرئيسي؟</div>
+    <div class="qgrid" id="q2">
+      <div class="qcard" onclick="sel(this,'q2')"><span class="qi">💰</span><div class="ql">دخل إضافي</div><div class="qs">200-500 دولار إضافي شهرياً</div></div>
+      <div class="qcard" onclick="sel(this,'q2')"><span class="qi">🎯</span><div class="ql">استبدال وظيفتي</div><div class="qs">أريد الاستقلالية الكاملة</div></div>
+      <div class="qcard" onclick="sel(this,'q2')"><span class="qi">🏗️</span><div class="ql">بناء مشروع</div><div class="qs">شركة أو وكالة صغيرة</div></div>
+      <div class="qcard" onclick="sel(this,'q2')"><span class="qi">🛌</span><div class="ql">دخل سلبي</div><div class="qs">مال يجي وأنا نايم</div></div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="sc-title"><span class="sc-dot" style="background:var(--accent3)"></span>📱 ما مستوى خبرتك بالتكنولوجيا؟</div>
+    <div class="qgrid" id="q3">
+      <div class="qcard" onclick="sel(this,'q3')"><span class="qi">🌱</span><div class="ql">مبتدئ تماماً</div><div class="qs">أستخدم الهاتف والواتساب فقط</div></div>
+      <div class="qcard" onclick="sel(this,'q3')"><span class="qi">📱</span><div class="ql">أساسيات التكنولوجيا</div><div class="qs">أبحث على جوجل وأستخدم التطبيقات</div></div>
+      <div class="qcard" onclick="sel(this,'q3')"><span class="qi">💡</span><div class="ql">خبرة جيدة</div><div class="qs">أتعلم أدوات جديدة بسرعة</div></div>
+      <div class="qcard" onclick="sel(this,'q3')"><span class="qi">🧑‍💻</span><div class="ql">مطور أو تقني</div><div class="qs">أفهم في البرمجة والأنظمة</div></div>
+    </div>
+  </div>
+
+  <div class="tipbox tb">
+    <div class="tipbox-icon">ℹ️</div>
+    <div>
+      <div class="tipbox-label" style="color:var(--accent5)">ماذا سيحدث بعد الإجابة؟</div>
+      <div class="tipbox-text">ستظهر 6 مجالات. اضغط على أي مجال لترى: فيديو تعريفي + الأدوات مع فيديوهات عربية تفتح في يوتيوب + خطوات البدء + كم يمكنك ربحه.</div>
+    </div>
+  </div>
+
+  <button class="btn-main" onclick="goStep2()">عرض المجالات المناسبة لي ←</button>
+  <div class="ndots"><div class="ndot on"></div><div class="ndot"></div><div class="ndot"></div></div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step" id="s2">
+  <button class="btn-back" onclick="go(1)">← العودة للأسئلة</button>
+  <div class="summary-box">
+    <h3>🎯 اختر مجالك</h3>
+    <p>اضغط على أي مجال لرؤية الدليل الكامل مع فيديوهات عربية تفتح مباشرة في يوتيوب</p>
+  </div>
+  <div class="fgrid" id="fg"></div>
+  <div class="ndots"><div class="ndot"></div><div class="ndot on"></div><div class="ndot"></div></div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step" id="s3">
+  <button class="btn-back" onclick="go(2)">← العودة لاختيار المجال</button>
+  <div id="dc"></div>
+  <div class="ndots"><div class="ndot"></div><div class="ndot"></div><div class="ndot on"></div></div>
+</div>
+
+</div>
+
+<script>
+// ===================== HELPERS =====================
+function ytThumb(id){ return `https://img.youtube.com/vi/${id}/mqdefault.jpg`; }
+function ytUrl(id){ return `https://www.youtube.com/watch?v=${id}`; }
+
+function ytCard(vid){
+  return `<a class="yt-card" href="${ytUrl(vid.id)}" target="_blank" rel="noopener">
+    <div class="yt-thumb">
+      <img src="${ytThumb(vid.id)}" alt="${vid.title}" loading="lazy" onerror="this.style.display='none'">
+      <div class="yt-play-overlay"><div class="yt-play-btn">▶</div></div>
+    </div>
+    <div class="yt-info">
+      <div class="yt-vtitle">${vid.title}</div>
+      <div class="yt-meta">${vid.ch}</div>
+    </div>
+    <div class="yt-open">فتح ↗</div>
+  </a>`;
+}
+
+// ===================== DATA =====================
+const fields = [
+{
+  id:'content', name:'كتابة المحتوى', icon:'✍️',
+  color:'#7c6fff', glow:'rgba(124,111,255,0.2)', bg:'rgba(124,111,255,0.12)',
+  desc:'اكتب مقالات وإعلانات بمساعدة AI وبِع خدماتك للشركات',
+  income:'$500 - $5,000 / شهر', difficulty:'سهل ⭐', time:'2-4 أسابيع', demand:'⭐⭐⭐⭐⭐', rec:true,
+  tags:['مقالات','إعلانات','سوشيال'],
+  overview:'كتابة المحتوى هي أسرع طريقة للبدء لأنها لا تحتاج رأس مال. كل موقع، كل شركة، كل متجر إلكتروني يحتاج محتوى باستمرار. بالذكاء الاصطناعي، تنتج في ساعة ما كان يأخذ يوماً كاملاً.',
+  // فيديو تعريفي للمجال
+  introVid:{
+    id:'bBv_hXyk6EU',
+    title:'كيف تربح من كتابة المحتوى بالذكاء الاصطناعي - دليل كامل',
+    ch:'قناة تقنية عربية',
+    desc:'فيديو تعريفي يشرح مجال كتابة المحتوى بالذكاء الاصطناعي وكيف تبدأ'
+  },
+  tools:[
+    { emoji:'🤖', name:'ChatGPT', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'chat.openai.com',
+      what:'ما هو؟', explain:'روبوت محادثة ذكي من OpenAI. تكتب له طلبك بالعربية ويكتب لك المحتوى فوراً. مثل موظف كتابة لا يتعب ويعمل 24 ساعة.',
+      videos:[
+        {id:'sFVYR_KalBI', title:'دليلك الشامل لـ ChatGPT من الصفر', ch:'قناة تقنية عربية'},
+        {id:'bBv_hXyk6EU', title:'ChatGPT من مبتدئ لمحترف في 20 دقيقة', ch:'قناة عربية'}
+      ]
+    },
+    { emoji:'✨', name:'Claude AI', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'claude.ai',
+      what:'ما هو؟', explain:'بديل ممتاز لـ ChatGPT من Anthropic. متميز في الكتابة الطويلة والمقالات. كثير من الكتّاب يفضلونه لأن أسلوبه أكثر طبيعية.',
+      videos:[
+        {id:'oFngyIH_i1U', title:'ما هو ChatGPT وكيف تستخدمه؟ شرح كامل', ch:'قناة تعليمية عربية'},
+        {id:'YUFwJzCs4P8', title:'شرح ChatGPT خطوة بخطوة للمبتدئين 2025', ch:'قناة تقنية'}
+      ]
+    },
+    { emoji:'🔍', name:'SurferSEO', badge:'bp', badgeTxt:'مدفوع', link:'surferseo.com',
+      what:'ما هو SEO؟', explain:'SEO = تحسين محركات البحث. يعني مقالك يظهر في أول نتائج جوجل. SurferSEO يحلل مقالك ويقول ماذا تغير. من يكتب مقالات SEO يتقاضى ضعف غيره.',
+      videos:[
+        {id:'sFVYR_KalBI', title:'كيف تكتب محتوى يظهر في جوجل بمساعدة AI', ch:'قناة تقنية عربية'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'ماذا أكتب؟', emoji:'📝', a:'ابدأ بأي موضوع تعرفه — صحة، سفر، تقنية، طبخ. المهم أن تبدأ.', example:'<strong>مثال عملي:</strong> إذا كنت تحب الرياضة، اكتب مقالات لمواقع الرياضة. ChatGPT يساعدك في الهيكل والمحتوى وأنت تراجع وتضيف لمستك.'},
+    {tag:'الخطوة 2', q:'أين أجد عملاء؟', emoji:'🌐', a:'Fiverr وUpwork — منصتان للعمل الحر. سجّل حساباً مجانياً واعرض خدمة الكتابة.', example:'<strong>Fiverr:</strong> موقع يشبه السوق، تعرض "خدمة" بسعر محدد والعميل يطلبها. <strong>Upwork:</strong> الشركات تنشر مشاريع وأنت تتقدم لها.'},
+    {tag:'الخطوة 3', q:'كيف أقنع العميل؟', emoji:'💼', a:'اكتب 3 نماذج عمل بمساعدة AI وقدّمها كدليل على قدرتك.', example:'<strong>مثال:</strong> اكتب مقالاً بمساعدة Claude، راجعه، أضف معلومات من تجربتك، وسجّله في PDF جميل.'},
+    {tag:'الخطوة 4', q:'كم أتقاضى في البداية؟', emoji:'💵', a:'ابدأ منخفضاً لجمع التقييمات: $5-15 للمقال. بعد 5 تقييمات ارفع لـ $30-50.', example:'<strong>الحساب:</strong> 10 مقالات × $30 = $300/شهر. بعد 3 أشهر: 10 مقالات × $80 = $800/شهر.'},
+    {tag:'الخطوة 5', q:'كيف أكبر وأزيد دخلي؟', emoji:'📈', a:'خصص في مجال واحد مثل الكتابة الطبية أو التسويقية. المتخصص يتقاضى أكثر دائماً.', example:'<strong>كاتب عام:</strong> $30/مقال. <strong>كاتب طبي متخصص:</strong> $150-300/مقال. نفس المجهود — 10 أضعاف الربح.'},
+  ],
+  incomeWays:[
+    {icon:'🖊️', title:'خدمات الكتابة المباشرة', desc:'اكتب لعملاء على Fiverr وUpwork', earn:'$500-3000/شهر'},
+    {icon:'📧', title:'النشرات البريدية', desc:'أنشئ Newsletter وبيع إعلانات', earn:'$200-2000/شهر'},
+    {icon:'📖', title:'الكتب الإلكترونية', desc:'اكتب كتاباً رقمياً وبيعه على Gumroad', earn:'$100-1000/شهر'},
+  ],
+  roadmap:[
+    {phase:'الأسبوع 1', title:'تعلم المهارة', desc:'تعلم ChatGPT وClaude للكتابة. ابنِ أول 3 نماذج.', color:'#7c6fff'},
+    {phase:'الأسبوع 2-3', title:'أنشئ ملفك الشخصي', desc:'سجّل على Fiverr وUpwork وأنشئ خدمة واضحة.', color:'#9b5de5'},
+    {phase:'الشهر 2', title:'أول عميل', desc:'استهدف 5 عملاء أوليين لجمع التقييمات.', color:'#c026d3'},
+    {phase:'الشهر 3+', title:'النمو والتخصص', desc:'ارفع الأسعار، خصص في مجال، وابنِ علامة شخصية.', color:'#e11d48'},
+  ],
+  tip:{type:'tg', icon:'💡', label:'السر الذي لا يقوله أحد', text:'لا تخبر عملائك أنك تستخدم AI إذا لم يسألوا. المهم هو جودة النتيجة النهائية وتسليمها في الوقت. أنت تبيع خدمة وليس أداة.'},
+  platforms:[{n:'Fiverr',e:'🌍'},{n:'Upwork',e:'💼'},{n:'LinkedIn',e:'👔'},{n:'Contra',e:'⚡'}],
+},
+{
+  id:'design', name:'التصميم بالذكاء الاصطناعي', icon:'🎨',
+  color:'#ff5f7e', glow:'rgba(255,95,126,0.2)', bg:'rgba(255,95,126,0.12)',
+  desc:'أنشئ صوراً وشعارات احترافية بأدوات AI وبِعها للشركات',
+  income:'$800 - $8,000 / شهر', difficulty:'متوسط ⭐⭐', time:'3-6 أسابيع', demand:'⭐⭐⭐⭐⭐', rec:false,
+  tags:['Midjourney','DALL-E','شعارات'],
+  overview:'الطلب على التصميم ضخم والذكاء الاصطناعي جعله متاحاً للجميع. لا تحتاج أن تكون رسّاماً — تحتاج فهم الأدوات وذوق جمالي لاختيار أفضل النتائج.',
+  introVid:{
+    id:'fxH4XPzPH0E',
+    title:'الربح من التصميم بالذكاء الاصطناعي - شرح Midjourney كامل',
+    ch:'محمد باعباد',
+    desc:'فيديو تعريفي يشرح كيف تربح من التصميم بالذكاء الاصطناعي باستخدام Midjourney'
+  },
+  tools:[
+    { emoji:'🖼️', name:'Midjourney', badge:'bp', badgeTxt:'مدفوع $10/شهر', link:'midjourney.com',
+      what:'ما هو؟', explain:'أقوى أداة لتوليد الصور بالذكاء الاصطناعي. تكتب وصفاً بالإنجليزية وتولّد صوراً احترافية في ثوانٍ. يعمل عبر Discord.',
+      videos:[
+        {id:'YX2xRGjEEnI', title:'شرح طريقة استخدام Midjourney خطوة بخطوة', ch:'قناة تقنية عربية'},
+        {id:'fxH4XPzPH0E', title:'الربح من التصميم بالذكاء الاصطناعي - Midjourney', ch:'محمد باعباد'}
+      ]
+    },
+    { emoji:'🔥', name:'Adobe Firefly', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'firefly.adobe.com',
+      what:'ما هو؟', explain:'أداة توليد صور من Adobe. الأفضل للاستخدام التجاري لأن صورها لا تحمل قيود حقوق ملكية. مثالية لبيع التصاميم على المنصات.',
+      videos:[
+        {id:'6tnIdLJCgQM', title:'الرسم عن طريق الذكاء الاصطناعي - شرح مفصل', ch:'قناة عربية'}
+      ]
+    },
+    { emoji:'✏️', name:'Canva AI', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'canva.com',
+      what:'ما هو؟', explain:'موقع تصميم سحب وإفلات مع ميزات ذكاء اصطناعي. الأسهل للمبتدئين. تختار قالباً وتعدّله.',
+      videos:[
+        {id:'WivLDi9Yxd4', title:'شرح كانفا Canva كامل للمبتدئين 2026', ch:'قناة كانفا بالعربي'},
+        {id:'3yJhkEZMt8g', title:'شرح كانفا للمبتدئين في 15 دقيقة', ch:'قناة تعليمية'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'من أين أبدأ؟', emoji:'🎨', a:'ابدأ بـ Canva — مجاني وسهل جداً. تعلم واجهته في يوم. ثم انتقل لـ Midjourney للصور الاحترافية.', example:'<strong>مثال:</strong> اذهب لـ canva.com، اختر "منشور إنستغرام"، عدّل القالب، واحفظه. بهذه البساطة.'},
+    {tag:'الخطوة 2', q:'أين أبيع التصاميم؟', emoji:'🛒', a:'طريقتان: (1) بيع تصاميم جاهزة على Etsy. (2) تقديم خدمات مخصصة على Fiverr.', example:'<strong>Etsy:</strong> ترفع تصاميمك كـ"قوالب" ويشتريها الناس بشكل سلبي وأنت نايم.'},
+    {tag:'الخطوة 3', q:'ما الذي يُباع أكثر؟', emoji:'💎', a:'شعارات، قوالب سوشيال ميديا، أغلفة كتب، بطاقات أعمال، تصاميم تيشيرتات.', example:'<strong>فكرة جاهزة:</strong> صمم 20 قالب إنستغرام للمطاعم وبيعها كحزمة بـ $15. كل بيعة = ربح بدون مجهود إضافي.'},
+  ],
+  incomeWays:[
+    {icon:'🖼️', title:'تصاميم مخصصة للعملاء', desc:'شعارات وهوية بصرية حسب الطلب', earn:'$100-500/تصميم'},
+    {icon:'📦', title:'بيع قوالب جاهزة', desc:'رفع تصاميم على Etsy وCreative Market', earn:'$200-2000/شهر سلبي'},
+    {icon:'👕', title:'Print on Demand', desc:'تصاميمك على تيشيرتات عبر Printful', earn:'$5-20/قطعة'},
+  ],
+  roadmap:[
+    {phase:'الأسبوع 1', title:'تعلم Canva وMidjourney', desc:'تدرب على إنشاء 50 تصميم لتطوير ذوقك.', color:'#ff5f7e'},
+    {phase:'الأسبوع 2-3', title:'اختر تخصصك', desc:'ركّز على نوع واحد: شعارات أو قوالب أو طباعة.', color:'#f43f5e'},
+    {phase:'الشهر 2', title:'أول بيعة', desc:'افتح متجر Etsy وأنشئ خدمة على Fiverr.', color:'#e11d48'},
+    {phase:'الشهر 3+', title:'التوسع', desc:'استهدف عملاء B2B وارفع أسعارك.', color:'#be123c'},
+  ],
+  tip:{type:'ty', icon:'⚠️', label:'تنبيه مهم', text:'تحقق من حقوق الملكية قبل البيع التجاري. Adobe Firefly آمنة تماماً. Midjourney تحتاج اشتراكاً مدفوعاً للاستخدام التجاري.'},
+  platforms:[{n:'Etsy',e:'🛍️'},{n:'Creative Market',e:'🎨'},{n:'Fiverr',e:'💼'},{n:'Envato',e:'🌐'}],
+},
+{
+  id:'video', name:'محتوى الفيديو (بدون ظهور)', icon:'🎬',
+  color:'#ffc542', glow:'rgba(255,197,66,0.2)', bg:'rgba(255,197,66,0.12)',
+  desc:'أنشئ فيديوهات يوتيوب وتيك توك بدون الظهور أمام الكاميرا',
+  income:'$1,000 - $20,000 / شهر', difficulty:'متوسط ⭐⭐', time:'2-6 أشهر', demand:'⭐⭐⭐⭐', rec:false,
+  tags:['YouTube','TikTok','بدون وجه'],
+  overview:'قنوات يوتيوب "بدون وجه" تحقق ملايين المشاهدات. الذكاء الاصطناعي يكتب السكريبت ويولّد الصوت ويساعد في المونتاج. المحتوى يستمر في تحقيق المشاهدات لسنوات.',
+  introVid:{
+    id:'Z4U0yPUIpbY',
+    title:'هل يمكن استخدام ElevenLabs لصناعة المحتوى والربح من يوتيوب؟',
+    ch:'قناة محتوى عربية',
+    desc:'فيديو تعريفي يشرح كيف تصنع محتوى فيديو بالذكاء الاصطناعي وتربح منه'
+  },
+  tools:[
+    { emoji:'🎙️', name:'ElevenLabs', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'elevenlabs.io',
+      what:'ما هو؟', explain:'موقع يحوّل النص المكتوب لصوت بشري طبيعي جداً. تكتب نص الفيديو، يقرأه بصوت احترافي. يدعم العربية.',
+      videos:[
+        {id:'ouaWZgEBt_s', title:'تحويل النص إلى صوت بالذكاء الاصطناعي - شرح ElevenLabs', ch:'قناة تقنية'},
+        {id:'BniBb-n44eE', title:'شرح موقع ElevenLabs لتحويل النص لصوت بشري', ch:'قناة عربية'}
+      ]
+    },
+    { emoji:'🎥', name:'Pictory AI', badge:'bp', badgeTxt:'مدفوع $19/شهر', link:'pictory.ai',
+      what:'ما هو؟', explain:'موقع يحوّل النص الكتابي لفيديو تلقائياً. تلصق مقالاً أو سكريبتاً، ويختار صوراً وفيديوهات مناسبة ويركّب الفيديو.',
+      videos:[
+        {id:'qB7RHEMAo1M', title:'تحويل النص إلى صوت بشري بالذكاء الاصطناعي - ElevenLabs', ch:'قناة عربية'},
+        {id:'1shOfe0Gbb4', title:'طريقة استخدام ElevenLabs - تحويل النص لصوت واقعي', ch:'قناة تقنية'}
+      ]
+    },
+    { emoji:'✂️', name:'CapCut', badge:'bf', badgeTxt:'مجاني', link:'capcut.com',
+      what:'ما هو؟', explain:'تطبيق مونتاج فيديو سهل جداً ومجاني. يعمل على الجوال والكمبيوتر. فيه ميزات AI مثل إزالة الخلفية وإضافة ترجمة تلقائية.',
+      videos:[
+        {id:'Lr1vkj0xAEA', title:'وداعاً ElevenLabs! أصوات AI مجانية وغير محدودة', ch:'قناة عربية'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'ما موضوع قناتي؟', emoji:'💡', a:'اختر موضوعاً محدداً: تاريخ، علوم، تطوير ذات، قصص غريبة، شرح أحداث عالمية.', example:'<strong>مثال ناجح:</strong> قناة تشرح أحداث تاريخية قصصياً. ChatGPT يكتب السكريبت، ElevenLabs يقرأه، CapCut يجمع الفيديو.'},
+    {tag:'الخطوة 2', q:'كيف أصنع أول فيديو؟', emoji:'🎬', a:'(1) اكتب السكريبت بـ ChatGPT (2) حوّله لصوت بـ ElevenLabs (3) ابحث عن فيديوهات مجانية من Pexels (4) اجمعها بـ CapCut (5) انشر!', example:'<strong>الوقت المتوقع:</strong> أول فيديو 4-6 ساعات. بعد الخبرة: 1-2 ساعة.'},
+    {tag:'الخطوة 3', q:'متى تأتيني الأموال من يوتيوب؟', emoji:'💰', a:'يوتيوب يفعّل الأرباح بعد: 1000 مشترك + 4000 ساعة مشاهدة. هذا يأخذ 3-8 أشهر من النشر المنتظم.', example:'<strong>مصادر الدخل:</strong> أرباح يوتيوب + سبونسرشيب + منتجات رقمية + رابط أمازون.'},
+  ],
+  incomeWays:[
+    {icon:'📺', title:'أرباح يوتيوب (AdSense)', desc:'يوتيوب يدفع مقابل الإعلانات على فيديوهاتك', earn:'$1-5 لكل 1000 مشاهدة'},
+    {icon:'🤝', title:'السبونسرشيب', desc:'شركات تدفع لذكر منتجاتها في الفيديو', earn:'$200-5000/فيديو'},
+    {icon:'🛒', title:'التسويق بالعمولة', desc:'ترشح منتجات وتأخذ عمولة على كل بيعة', earn:'$50-500/شهر'},
+  ],
+  roadmap:[
+    {phase:'الشهر 1', title:'التجربة والتعلم', desc:'انشر 12 فيديو قصير لاختبار الأسلوب وتعلم الأدوات.', color:'#ffc542'},
+    {phase:'الشهر 2-3', title:'التحسين', desc:'حلّل أفضل فيديوهاتك وكرّرها. حسّن العناوين والصور المصغّرة.', color:'#f59e0b'},
+    {phase:'الشهر 4-5', title:'التنويع', desc:'انشر مقاطع قصيرة على تيك توك لجذب مشتركين أسرع.', color:'#d97706'},
+    {phase:'الشهر 6+', title:'تحقيق الدخل', desc:'فعّل AdSense + ابحث عن أول سبونسر + أضف تسويق بالعمولة.', color:'#b45309'},
+  ],
+  tip:{type:'tb', icon:'🚀', label:'نصيحة للتسريع', text:'ابدأ بتيك توك قبل يوتيوب! فيديوهات تيك توك تنتشر أسرع بكثير. مقطع واحد يصل لـ 100K مشاهدة في يوم وتحوّل متابعيه لمشتركين على يوتيوب.'},
+  platforms:[{n:'YouTube',e:'▶️'},{n:'TikTok',e:'🎵'},{n:'Instagram',e:'📸'},{n:'Spotify',e:'🎧'}],
+},
+{
+  id:'automation', name:'الأتمتة وبناء الأدوات', icon:'⚙️',
+  color:'#3de89b', glow:'rgba(61,232,155,0.2)', bg:'rgba(61,232,155,0.12)',
+  desc:'ابنِ أتمتة ذكية للشركات ووفّر لها آلاف الدولارات',
+  income:'$2,000 - $30,000 / شهر', difficulty:'صعب ⭐⭐⭐', time:'1-3 أشهر', demand:'⭐⭐⭐⭐⭐', rec:false,
+  tags:['Make.com','Zapier','No-Code'],
+  overview:'الأتمتة تعني تشغيل المهام تلقائياً. الشركات تدفع الكثير لتوفير وقت موظفيها في المهام المتكررة. أنت تبني "الآلة" التي تفعل هذا تلقائياً — وتبيعها لشركات متعددة.',
+  introVid:{
+    id:'OXFsZH7zI5Y',
+    title:'العمل الأوتوماتيكي على الإنترنت - شرح موقع Make.com',
+    ch:'قناة أتمتة عربية',
+    desc:'فيديو تعريفي يشرح مجال الأتمتة وكيف تبني حلول تلقائية للشركات وتربح منها'
+  },
+  tools:[
+    { emoji:'🔗', name:'Make.com', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'make.com',
+      what:'ما هو؟', explain:'موقع يربط بين التطبيقات المختلفة بدون برمجة. مثلاً: "كل ما وصلت رسالة على Gmail، أضفها في جدول بيانات وأرسل إشعاراً على واتساب". كل هذا بسحب وإفلات.',
+      videos:[
+        {id:'OXFsZH7zI5Y', title:'العمل الأوتوماتيكي على الإنترنت - شرح Make.com', ch:'قناة أتمتة عربية'},
+        {id:'9bMy9C8wIyg', title:'لازم تتعلم الأتمتة اليوم - n8n + AI', ch:'قناة تقنية عربية'}
+      ]
+    },
+    { emoji:'🛠️', name:'n8n', badge:'bf', badgeTxt:'مجاني', link:'n8n.io',
+      what:'ما هو؟', explain:'أداة أتمتة مفتوحة المصدر. أقوى من Make.com ومجانية تماماً. مثالية لمن يريد تخصيص كامل. تحتاج تثبيتها على سيرفر.',
+      videos:[
+        {id:'AvVt0tf18_4', title:'صناعة المحتوى باستخدام n8n للمبتدئين', ch:'قناة عربية'},
+        {id:'9bMy9C8wIyg', title:'لازم تتعلم الأتمتة - n8n + AI بالعربي', ch:'قناة تقنية'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'كيف أتعلم الأتمتة بدون برمجة؟', emoji:'📚', a:'ابدأ بـ Make.com — لديه دورة مجانية رسمية. خصص أسبوعين لتعلم الأساسيات وبناء 3 أتمتات تجريبية.', example:'<strong>مثال للتدريب:</strong> أنشئ أتمتة تقرأ طقس اليوم كل صباح وترسل لك رسالة على هاتفك. هذا يعلمك المبادئ الأساسية.'},
+    {tag:'الخطوة 2', q:'كيف أجد شركات تحتاج الأتمتة؟', emoji:'🏢', a:'كل شركة صغيرة تعاني من مهام متكررة: رد على رسائل العملاء، إنشاء فواتير، جمع بيانات. تواصل مع شركات تعرفها.', example:'<strong>مثال حقيقي:</strong> عيادة طبيب تحتاج أتمتة تذكير المرضى بموعدهم. يوفر ساعتين يومياً على السكرتيرة. قيمته: $300-500/شهر.'},
+    {tag:'الخطوة 3', q:'كيف أحتسب السعر؟', emoji:'💵', a:'احسب كم ساعة يوفّر الحل × تكلفة الساعة للموظف. اطلب 20-30% من هذا كرسوم شهرية للصيانة.', example:'<strong>المعادلة:</strong> يوفر 20 ساعة × $15 = $300 قيمة. سعرك = $60-90/شهر. الشركة توافق لأنها تربح صافياً.'},
+  ],
+  incomeWays:[
+    {icon:'🔧', title:'بناء أتمتة للشركات', desc:'مشاريع مخصصة بسعر ثابت', earn:'$500-5000/مشروع'},
+    {icon:'🔄', title:'صيانة شهرية (Retainer)', desc:'تعتني بالأتمتة وتطورها شهرياً', earn:'$100-500/شهر لكل عميل'},
+    {icon:'📦', title:'بيع قوالب أتمتة جاهزة', desc:'بيع Automation Templates للمبتدئين', earn:'$20-200/قالب'},
+  ],
+  roadmap:[
+    {phase:'الأسبوع 1-3', title:'تعلم Make.com', desc:'أنجز الدورة المجانية وابنِ 3 أتمتات لنفسك.', color:'#3de89b'},
+    {phase:'الشهر 2', title:'أول مشروع مجاني', desc:'قدّم حلاً مجانياً لشركة صغيرة واجمع شهادة توصية.', color:'#22c55e'},
+    {phase:'الشهر 3', title:'أول عميل مدفوع', desc:'حدد سعراً شهرياً وابدأ بعقد صيانة.', color:'#16a34a'},
+    {phase:'الشهر 4+', title:'التوسع', desc:'استهدف 5 عملاء ثابتين = دخل شهري مستقر.', color:'#15803d'},
+  ],
+  tip:{type:'tg', icon:'💎', label:'المعادلة الذهبية', text:'شركة تدفع موظفاً $2000/شهر لمهمة متكررة تسعد بدفع $200/شهر لأتمتتها. هامش ربحك ضخم لأن الحل تبنيه مرة وتبيعه لشركات مشابهة مرات عديدة.'},
+  platforms:[{n:'LinkedIn',e:'👔'},{n:'Upwork',e:'💼'},{n:'Fiverr Business',e:'🏢'},{n:'تواصل مباشر',e:'🤝'}],
+},
+{
+  id:'education', name:'الدورات والمنتجات الرقمية', icon:'📚',
+  color:'#38d9f5', glow:'rgba(56,217,245,0.2)', bg:'rgba(56,217,245,0.12)',
+  desc:'علّم ما تعرفه وأنشئ دورات تُدرّ دخلاً سلبياً مستمراً',
+  income:'$1,000 - $50,000 / شهر', difficulty:'متوسط ⭐⭐', time:'1-3 أشهر', demand:'⭐⭐⭐⭐', rec:false,
+  tags:['دورات','eBook','Gumroad'],
+  overview:'المنتجات الرقمية تُبنى مرة واحدة وتُباع آلاف المرات. الذكاء الاصطناعي يسرّع عملية الإنتاج بشكل كبير ويمكنك بناء دورة كاملة في أسبوع.',
+  introVid:{
+    id:'-S9PZwGtlj4',
+    title:'شرح موقع Gumroad - الربح من المنتجات الرقمية خطوة بخطوة',
+    ch:'قناة ربح رقمي عربية',
+    desc:'فيديو تعريفي يشرح كيف تنشئ منتجات رقمية وتبيعها عبر الإنترنت لتحقيق دخل سلبي'
+  },
+  tools:[
+    { emoji:'💳', name:'Gumroad', badge:'bf', badgeTxt:'مجاني', link:'gumroad.com',
+      what:'ما هو؟', explain:'الأسهل والأسرع لبيع أي منتج رقمي: PDF، دورة، قوالب. تسجّل مجاناً، ترفع ملفك، تنشر الرابط. Gumroad يأخذ 10% فقط من كل بيعة.',
+      videos:[
+        {id:'ivbutimWk3Y', title:'Gumroad من الألف للياء - دليلك الشامل للربح', ch:'قناة عربية'},
+        {id:'GNhMcMfUZdc', title:'شرح Gumroad خطوة بخطوة للمبتدئين 2025', ch:'قناة ربح رقمي'}
+      ]
+    },
+    { emoji:'🎓', name:'Teachable', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'teachable.com',
+      what:'ما هو؟', explain:'منصة لإنشاء دورات إلكترونية وبيعها. تبني صفحة دورتك، ترفع الفيديوهات، وتحدد السعر. الزبائن يدفعون وتأتيك الأموال تلقائياً.',
+      videos:[
+        {id:'I1Y6kwEdh60', title:'طريقة استخدام Gumroad خطوة بخطوة', ch:'قناة تعليمية'},
+        {id:'SJaJc4uQwBU', title:'شرح موقع Gumroad بالتفصيل - الربح من المنتجات الرقمية', ch:'قناة ربح'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'ماذا أعلّم؟', emoji:'🤔', a:'أي شيء تعرفه أكثر من غيرك! لا تحتاج أن تكون خبيراً مطلقاً. تعلمت شيئاً جديداً؟ علّم من هم أقل منك بخطوة.', example:'<strong>القاعدة الذهبية:</strong> إذا كنت أفضل من 80% من الناس في شيء، يمكنك تعليم الـ80% الأدنى. نفس المبدأ.'},
+    {tag:'الخطوة 2', q:'كيف أعرف إذا الناس ستشتري؟', emoji:'🔍', a:'قبل الإنتاج، اسأل جمهورك: انشر في سوشيال "هل تريدون دورة عن X؟" إذا حصلت على 20+ إيجابية، ابدأ.', example:'<strong>طريقة أذكى:</strong> بيع "Pre-sale" — انشر الدورة قبل إنتاجها بسعر مخفوض. إذا اشترى 10 أشخاص، أنتجها.'},
+    {tag:'الخطوة 3', q:'كيف يساعدني AI في الإنتاج؟', emoji:'🤖', a:'ChatGPT يضع هيكل الدورة. Claude يكتب محتوى كل درس. ElevenLabs يقرأ الدروس بصوت احترافي. Canva يصمم الشرائح.', example:'<strong>مثال واقعي:</strong> قل لـ ChatGPT: "اكتب هيكل دورة عن كتابة المحتوى بالAI لمبتدئين - 5 وحدات". ستحصل على هيكل كامل في دقيقة.'},
+  ],
+  incomeWays:[
+    {icon:'🎓', title:'بيع الدورات', desc:'Teachable أو Gumroad أو Udemy', earn:'$20-500/بيعة'},
+    {icon:'📖', title:'الكتب الإلكترونية', desc:'PDF مفيد تبيعه على Gumroad', earn:'$5-50/نسخة'},
+    {icon:'📋', title:'القوالب والأدوات', desc:'Notion Templates وقوالب ChatGPT', earn:'$10-100/قالب'},
+  ],
+  roadmap:[
+    {phase:'الأسبوع 1', title:'التحقق من الفكرة', desc:'اسأل جمهورك واحصل على تأكيد قبل البدء.', color:'#38d9f5'},
+    {phase:'الأسبوع 2-3', title:'إنتاج Mini Course', desc:'دورة مصغرة 3-5 دروس لاختبار السوق بسرعة.', color:'#0ea5e9'},
+    {phase:'الشهر 2', title:'الإطلاق الأول', desc:'انشر على Gumroad وسوّق في السوشيال.', color:'#0284c7'},
+    {phase:'الشهر 3+', title:'التوسع', desc:'طور دورة كاملة وأضف مجتمعاً خاصاً.', color:'#075985'},
+  ],
+  tip:{type:'tb', icon:'🎯', label:'سر نجاح الدورات', text:'الدورات التي تحل مشكلة محددة تبيع أكثر من العامة. "كيف تجد عميلك الأول على Fiverr في 30 يوم" أفضل بكثير من "كيف تربح من الإنترنت".'},
+  platforms:[{n:'Gumroad',e:'💳'},{n:'Teachable',e:'🎓'},{n:'Udemy',e:'📚'},{n:'Patreon',e:'❤️'}],
+},
+{
+  id:'consulting', name:'استشارات الذكاء الاصطناعي', icon:'🧠',
+  color:'#a855f7', glow:'rgba(168,85,247,0.2)', bg:'rgba(168,85,247,0.12)',
+  desc:'ساعد الشركات على دمج AI في عملياتها واحصل على أعلى أجر',
+  income:'$3,000 - $50,000 / شهر', difficulty:'متوسط-صعب ⭐⭐⭐', time:'1-2 شهر', demand:'⭐⭐⭐⭐⭐', rec:false,
+  tags:['B2B','استشارات','شركات'],
+  overview:'الاستشارات هي أعلى المجالات دخلاً لأنك تبيع خبرتك وليس وقتك. الشركات تحتاج من يفهم AI ويطبّقه على مشاكلها — وهذا نادر جداً الآن.',
+  introVid:{
+    id:'bBv_hXyk6EU',
+    title:'كيف تصبح مستشار ذكاء اصطناعي وتبني دخلاً يصل لـ $10,000/شهر',
+    ch:'قناة ريادة أعمال عربية',
+    desc:'فيديو تعريفي يشرح مجال استشارات الذكاء الاصطناعي وكيف تبدأ في خدمة الشركات'
+  },
+  tools:[
+    { emoji:'🤖', name:'ChatGPT + Claude', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'claude.ai',
+      what:'ما هو؟', explain:'أدواتك الأساسية لتحليل مشاكل العملاء وبناء الحلول وإعداد التقارير والعروض التقديمية.',
+      videos:[
+        {id:'sFVYR_KalBI', title:'دليلك الشامل لـ ChatGPT من الصفر', ch:'قناة تقنية عربية'},
+        {id:'oFngyIH_i1U', title:'كيف تستخدم ChatGPT في العمل والأعمال', ch:'قناة تعليمية'}
+      ]
+    },
+    { emoji:'📋', name:'Notion AI', badge:'bfp', badgeTxt:'مجاني جزئياً', link:'notion.so',
+      what:'ما هو؟', explain:'تطبيق ملاحظات وإدارة مشاريع قوي. النسخة AI تساعدك في كتابة التقارير الاستشارية والخطط الاستراتيجية بسرعة.',
+      videos:[
+        {id:'YUFwJzCs4P8', title:'شرح استخدام ChatGPT في الأعمال والاستشارات', ch:'قناة تقنية'}
+      ]
+    },
+  ],
+  steps:[
+    {tag:'الخطوة 1', q:'من أنا لأكون مستشاراً في AI؟', emoji:'🤔', a:'لست مضطراً أن تكون خبيراً تقنياً. تحتاج أن تفهم AI جيداً + تعرف مشاكل قطاع معين.', example:'<strong>مثال:</strong> تعمل في التسويق وتعلمت AI؟ أنت مستشار تسويق AI. كنت مدرساً؟ أنت مستشار تعليم AI. خبرتك الحالية هي ميزتك.'},
+    {tag:'الخطوة 2', q:'كيف أجد شركات تحتاجني؟', emoji:'🏢', a:'LinkedIn هو مكانك. أنشئ ملفاً يذكر تخصصك في AI. انشر محتوى أسبوعياً عن كيف يحل AI مشاكل في قطاعك.', example:'<strong>خطوة عملية:</strong> قدّم "جلسة تدقيق AI مجانية" لشركتين. ادرس وضعهم واقترح 3 حلول. حتى لو لم يدفعوا، حصلت على تجربة وشهادة.'},
+    {tag:'الخطوة 3', q:'كيف أحدد سعري؟', emoji:'💵', a:'حدد قيمة ما ستوفره للشركة، ثم اطلب 10-20% منه. جلسة استشارية = $100-500. مشروع كامل = $1000-10000.', example:'<strong>مثال تسعير:</strong> ستساعد شركة على توفير $5000/شهر بأتمتة AI. اطلب $500-1000/شهر. الشركة تربح والأنت تربح.'},
+  ],
+  incomeWays:[
+    {icon:'🗣️', title:'جلسات استشارية', desc:'ساعة واحدة بأجر ثابت', earn:'$100-500/ساعة'},
+    {icon:'📊', title:'مشاريع كاملة', desc:'تنفيذ مشروع AI لشركة', earn:'$2000-20000/مشروع'},
+    {icon:'🏫', title:'ورش عمل للشركات', desc:'تدريب فريق الشركة على AI', earn:'$500-3000/ورشة'},
+  ],
+  roadmap:[
+    {phase:'الأسبوع 1-2', title:'بناء الحضور', desc:'احترف LinkedIn وانشر 3 مقالات عن AI في مجالك.', color:'#a855f7'},
+    {phase:'الأسبوع 3-4', title:'الحالات الدراسية', desc:'قدّم 2-3 جلسات مجانية واجمع النتائج بالأرقام.', color:'#9333ea'},
+    {phase:'الشهر 2', title:'أول عميل مدفوع', desc:'ابدأ بسعر معقول وركّز على إثبات القيمة.', color:'#7c3aed'},
+    {phase:'الشهر 3+', title:'التوسع', desc:'ارفع الأسعار وأضف ورش عمل جماعية.', color:'#6d28d9'},
+  ],
+  tip:{type:'tg', icon:'💼', label:'ميزتك التنافسية', text:'إذا لديك خبرة سابقة في أي مجال (طب، قانون، تسويق، محاسبة، تعليم) + تعلمت AI = أنت تملك ما يبحث عنه السوق الآن. هذا المزيج نادر جداً.'},
+  platforms:[{n:'LinkedIn',e:'👔'},{n:'Upwork',e:'💼'},{n:'موقع شخصي',e:'🌐'},{n:'تواصل مباشر',e:'🤝'}],
+},
+];
+
+// ===================== STATE =====================
+let curStep=1;
+function updatePB(){ const p=((curStep-1)/2)*100; document.getElementById('pbf').style.width=p+'%'; document.getElementById('pbn').textContent=Math.round(p)+'%'; }
+function sel(el,g){ document.querySelectorAll('#'+g+' .qcard').forEach(c=>c.classList.remove('sel')); el.classList.add('sel'); }
+function go(n){ document.querySelectorAll('.step').forEach(s=>s.classList.remove('active')); document.getElementById('s'+n).classList.add('active'); curStep=n; updatePB(); window.scrollTo({top:0,behavior:'smooth'}); }
+function goStep2(){ renderFields(); go(2); }
+
+function renderFields(){
+  const g=document.getElementById('fg'); g.innerHTML='';
+  fields.forEach(f=>{
+    const d=document.createElement('div');
+    d.className='fcard';
+    d.style.cssText=`border-color:${f.border||'var(--border)'};`;
+    d.onmouseenter=()=>{ d.style.borderColor=f.color; d.style.boxShadow=`0 18px 50px ${f.glow}`; };
+    d.onmouseleave=()=>{ d.style.borderColor='var(--border)'; d.style.boxShadow='none'; };
+    d.onclick=()=>showDetail(f.id);
+    d.innerHTML=`${f.rec?'<div class="rec-badge">⭐ موصى به</div>':''}<div class="fc-gfx" style="background:${f.color};"></div><div class="fc-icon" style="background:${f.bg};">${f.icon}</div><div class="fc-name">${f.name}</div><div class="fc-desc">${f.desc}</div><div class="fc-income">💰 ${f.income}</div><div class="fc-tags">${f.tags.map(t=>`<span class="fc-tag">${t}</span>`).join('')}</div>`;
+    g.appendChild(d);
+  });
+}
+
+function showDetail(id){
+  const f=fields.find(x=>x.id===id);
+
+  // Field intro video
+  const introVidHTML=`
+    <div class="field-intro-vid">
+      <div class="fiv-header">
+        <div class="fiv-badge">▶ يوتيوب</div>
+        <span style="font-size:12px;color:var(--muted2);">فيديو تعريفي للمجال</span>
+      </div>
+      <div class="fiv-title">🎬 ما هو مجال ${f.name}؟ كيف تبدأ وتربح منه؟</div>
+      <div class="fiv-desc">${f.introVid.desc}</div>
+      <div style="padding:0 20px 20px;">
+        ${ytCard(f.introVid)}
+      </div>
+    </div>
+  `;
+
+  // Tools with videos
+  const toolsHTML=f.tools.map(t=>`
+    <div class="tool-item">
+      <div class="tool-emoji">${t.emoji}</div>
+      <div class="tool-body">
+        <div class="tool-name">${t.name}</div>
+        <div class="tool-what">${t.what}</div>
+        <div class="tool-explain">${t.explain}</div>
+        ${t.videos&&t.videos.length?`
+        <div class="tool-vids">
+          <div class="tool-vids-label">▶ فيديوهات تعليمية — تفتح مباشرة في يوتيوب</div>
+          ${t.videos.map(v=>ytCard(v)).join('')}
+        </div>`:``}
+      </div>
+      <div class="tool-right">
+        <div class="tbadge ${t.badge}">${t.badgeTxt}</div>
+        <a class="tool-link" href="https://${t.link}" target="_blank" rel="noopener">🔗 ${t.link}</a>
+      </div>
+    </div>
+  `).join('');
+
+  const stepsHTML=f.steps.map((s,i)=>`
+    <div class="step-row">
+      <div class="step-left">
+        <div class="step-ball" style="background:linear-gradient(135deg,${f.color},${f.color}88);">${s.emoji||i+1}</div>
+        ${i<f.steps.length-1?`<div class="step-conn" style="background:${f.color};"></div>`:''}
+      </div>
+      <div class="step-content">
+        <div class="step-tag">${s.tag}</div>
+        <div class="step-q">${s.q}</div>
+        <div class="step-a">${s.a}</div>
+        ${s.example?`<div class="step-example">${s.example}</div>`:''}
+      </div>
+    </div>
+  `).join('');
+
+  const incHTML=f.incomeWays.map(w=>`
+    <div class="iway"><div class="iway-icon">${w.icon}</div><div><div class="iway-title">${w.title}</div><div class="iway-desc">${w.desc}</div><div class="iway-earn">💰 ${w.earn}</div></div></div>
+  `).join('');
+
+  const rmHTML=f.roadmap.map((r,i)=>`
+    <div class="rm-row">
+      <div class="rm-left">
+        <div class="rm-dot" style="background:${r.color};">${i+1}</div>
+        ${i<f.roadmap.length-1?`<div class="rm-line" style="background:${r.color};"></div>`:''}
+      </div>
+      <div class="rm-body"><div class="rm-phase">${r.phase}</div><div class="rm-title">${r.title}</div><div class="rm-desc">${r.desc}</div></div>
+    </div>
+  `).join('');
+
+  const tipColors={tg:'var(--accent3)',ty:'var(--accent4)',tb:'var(--accent5)'};
+
+  document.getElementById('dc').innerHTML=`
+    <div class="detail-hero">
+      <div class="dh-bg" style="background:${f.color};"></div>
+      <div class="dh-top">
+        <div class="dh-icon" style="background:${f.bg};">${f.icon}</div>
+        <div class="dh-meta"><div class="dh-title">${f.name}</div><div class="dh-sub">${f.overview}</div></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="sv" style="color:${f.color};font-size:11px;">💰 ${f.income}</div><div class="sl">الدخل المتوقع</div></div>
+        <div class="stat-box"><div class="sv" style="color:var(--accent3);font-size:11px;">${f.difficulty}</div><div class="sl">الصعوبة</div></div>
+        <div class="stat-box"><div class="sv" style="color:var(--accent5);font-size:11px;">${f.time}</div><div class="sl">وقت أول دخل</div></div>
+        <div class="stat-box"><div class="sv" style="font-size:11px;">${f.demand}</div><div class="sl">الطلب</div></div>
+      </div>
+    </div>
+
+    ${introVidHTML}
+
+    <div class="vid-section-sc">
+      <div class="sc-title" style="margin-bottom:4px;"><span style="width:8px;height:8px;border-radius:50%;background:${f.color};display:inline-block;"></span>الأدوات المطلوبة — مع فيديوهات عربية</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:16px;padding-right:18px;">اضغط على أي فيديو لفتحه مباشرة في يوتيوب في تبويب جديد</div>
+      ${toolsHTML}
+    </div>
+
+    <div class="sc">
+      <div class="sc-title"><span class="sc-dot" style="background:${f.color};"></span>خطوات البدء — سؤال وجواب</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:16px;margin-right:18px;">كل خطوة تجيب على سؤال حقيقي يسأله المبتدئون</div>
+      <div class="steps-simple">${stepsHTML}</div>
+    </div>
+
+    <div class="income-section">
+      <div class="income-title">💰 كيف تربح من هذا المجال؟</div>
+      <div class="income-ways">${incHTML}</div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-title"><span class="sc-dot" style="background:${f.color};"></span>خارطة الطريق — متى تبدأ ترى نتائج؟</div>
+      <div class="rm-list">${rmHTML}</div>
+    </div>
+
+    <div class="tipbox ${f.tip.type}">
+      <div class="tipbox-icon">${f.tip.icon}</div>
+      <div><div class="tipbox-label" style="color:${tipColors[f.tip.type]};">${f.tip.label}</div><div class="tipbox-text">${f.tip.text}</div></div>
+    </div>
+
+    <div class="sc">
+      <div class="sc-title"><span class="sc-dot" style="background:${f.color};"></span>أين تنشر خدمتك؟</div>
+      <div class="plats">${f.platforms.map(p=>`<div class="plat"><span>${p.e}</span>${p.n}</div>`).join('')}</div>
+    </div>
+
+    <button class="btn-main" onclick="go(2)" style="background:linear-gradient(135deg,${f.color},var(--accent))">← استكشف مجالات أخرى</button>
+  `;
+  go(3);
+}
+
+updatePB();
+</script>
+</body>
+</html>
